@@ -1,0 +1,16 @@
+{
+  "name": "transactions-copilot",
+  "version": "0.2.0",
+  "description": "Demo: AI-assisted handling of CHF 1m threshold alerts in private banking, with rules in code, verified citations and an audit chain",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  },
+  "type": "module",
+  "private": true
+}
