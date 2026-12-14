@@ -7,7 +7,7 @@ import { fmt, fmtDate, pct, needsSecondReviewer, DEFAULTS } from '../engine/rule
 import { lifecycleActions } from '../engine/lifecycle.js';
 import { createLog, verifyChain } from '../engine/audit.js';
 import { generateBook, evaluate, dailySeries, rolling, PLANTED } from '../engine/lab.js';
-import { contours, areaChart, lollipops, illoProfile, illoPath, band, rosette } from './art.js';
+import { contours, areaChart, lollipops, illoProfile, illoPath, band } from './art.js';
 
 const R = {
   close: { l: 'Close with rationale', s: 'Close', done: 'Closed', t: 't-brand' },

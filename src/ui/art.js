@@ -5,11 +5,9 @@
 let uid = 0;
 const id = (p) => `${p}${++uid}`;
 
-// Guilloche backdrop: fine interlaced waves, as on banknotes and bank
-// certificates, over a teal ombre.
+// Plain teal ombre backdrop.
 export function contours(seed = 7) {
   const g = id('cg');
-  const rope = (cy, amp, period, op) => `<g fill="none" stroke="#cfe6e0" stroke-width=".8" opacity="${op}">${guillochePaths(1200, 700, 8, seed, { cy, amp, period })}</g>`;
   return `<svg class="art-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs>
    <linearGradient id="${g}b" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#173f3a"/><stop offset=".5" stop-color="#28645c"/><stop offset="1" stop-color="#9fb8b3"/></linearGradient>
@@ -17,43 +15,12 @@ export function contours(seed = 7) {
   </defs>
   <rect width="1200" height="700" fill="url(#${g}b)"/>
   <rect width="1200" height="700" fill="url(#${g}r)"/>
-  ${rope(120, 46, 180, 0.35)}${rope(560, 60, 220, 0.3)}
-  ${rosette(95, 600, 110, 36)}${rosette(1110, 590, 90, 30)}
   </svg>`;
 }
 
-// Guilloche rope: waves with the same period and amplitude, evenly phase
-// shifted, so they interlace into a regular braid.
-export function guillochePaths(w, h, n = 6, seed = 0, { cy = h / 2, amp = h * 0.36, period = 120 } = {}) {
-  const out = [];
-  for (let k = 0; k < n; k++) {
-    const ph = (k / n) * Math.PI * 2 + seed;
-    let d = '';
-    for (let x = 0; x <= w; x += 3) {
-      const y = cy + Math.sin((x / period) * Math.PI * 2 + ph) * amp * (0.82 + 0.18 * Math.cos((x / (period * 4)) * Math.PI * 2));
-      d += (x ? 'L' : 'M') + x + ',' + y.toFixed(2);
-    }
-    out.push(`<path d="${d}"/>`);
-  }
-  return out.join('');
-}
-
-// Spirograph rosette (hypotrochoid), the classic guilloche ornament.
-export function rosette(cx, cy, R = 100, petals = 30, color = '#cfe6e0', op = 0.45) {
-  const r = R / petals * 7;
-  let d = '';
-  for (let i = 0; i <= 720; i++) {
-    const t = (i / 720) * Math.PI * 2;
-    const x = cx + (R - r) * Math.cos(t) + r * 0.9 * Math.cos(((R - r) / r) * t);
-    const y = cy + (R - r) * Math.sin(t) - r * 0.9 * Math.sin(((R - r) / r) * t);
-    d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
-  }
-  return `<path d="${d}" fill="none" stroke="${color}" stroke-width=".7" opacity="${op}"/>`;
-}
-
-// Thin ornamental band to separate sections: a guilloche rope between two rules.
+// Thin rule to separate sections.
 export function band(color = 'rgba(207,230,224,.6)') {
-  return `<svg class="band" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="${color}" stroke-width=".8" vector-effect="non-scaling-stroke"><line x1="0" x2="1200" y1="2" y2="2"/><line x1="0" x2="1200" y1="28" y2="28"/>${guillochePaths(1200, 30, 6, 0, { amp: 10, period: 60 }).replace(/<path d="/g, '<path vector-effect="non-scaling-stroke" d="')}</g></svg>`;
+  return `<hr class="band" style="border:0;border-top:1px solid ${color}" aria-hidden="true">`;
 }
 
 // Area chart with a comparison line and a dotted grid.
