@@ -741,3 +741,4 @@ footer{max-width:1120px;padding:0 28px 32px;color:var(--muted)}
 .tip{background:var(--ink)}
 .band{border-top:1px solid var(--line)!important;margin:40px 0 10px}
 @media(max-width:767px){.tabbar.gdark{background:#fff!important;border-top:1px solid var(--line)!important}.tabbar.gdark a{color:var(--muted)!important}.tabbar.gdark a[aria-current=page]{color:var(--ink)!important;border-top:2px solid var(--brand)!important}}
+.il-t,.il-c,.il-w{font-family:var(--sans)!important}.il-q{font-family:var(--serif)!important;font-weight:700!important}.sect small,.sb-leg b,.recs .num,.kt li::before{font-family:var(--sans)}
