@@ -1,51 +1,40 @@
 # Research notes
 
-All sources were opened again on 14 December 2026. "Claimed by" says who makes the claim. Vendor and bank figures are reported as stated and have not been independently verified.
+Sources behind the demo and the research note, re-checked on 15 December 2026. "Claimed by" says who makes the claim. Bank and vendor figures are reported as stated and have not been verified independently.
 
 ## Banks
 
-| Bank | What the source says | What it does not say | Claimed by |
-|---|---|---|---|
-| [HSBC](https://cloud.google.com/blog/topics/financial-services/how-hsbc-fights-money-launderers-with-artificial-intelligence) | Google Cloud AML AI finds 2 to 4 times as much suspicious activity as the previous rules-based system, with 60% fewer alerts, comparing the 12 months after go-live with the 12 months before. Used in the UK and Hong Kong. Article dated November 2023. | No go-live date. The page does not use the word "replaced". | Bank, on vendor blog |
-| [DBS](https://sg.news.yahoo.com/hitting-the-books-working-with-ai-davenport-miller-mit-press-150016191.html) | Up to 98% of rule-based alerts were false positives; an alert could take two hours or more. A model scores every rule alert with an explanation; network link analytics; one platform that records analyst feedback. Analysts resolve about a third more cases in the same time. | No figure for the reduction of false positives. | Book excerpt (Davenport and Miller, MIT Press) |
-| [PostFinance](https://kellerhals-carrard.ch/en/deals/kellerhals-carrard-advises-post-finance-on-ai-supported-transaction-monitoring) | A machine learning application developed in-house evaluates and prioritises suspicious transactions. The legal advice covered FINMA expectations on governance, risk classification and data quality. | No figures, no date. | Law firm |
-| [Zürcher Kantonalbank](https://vyntra.com/blog/case-study-zurich-kantonalbank-switzerland/) | NetGuardians behaviour-based fraud models; work started April 2021, live June 2021. About 800 false alerts a day before, up to 700 after; more fraud cases stopped. | This is fraud prevention, not AML. | Bank, in vendor case study |
-| [Pictet, Lombard Odier](https://ffnews.com/newsarticle/netguardians-launches-innovative-aml-solution-using-its-award-winning-ai-risk-platform/) | Named as NetGuardians users. NetGuardians clients cut false alerts by 85% or more. Article dated November 2022. | The 85% figure is not specific to these banks, and the article does not say whether it refers to fraud or AML. | Vendor |
-| [Swissquote](https://ibsintelligence.com/?p=546313) | Chose NetGuardians for fraud and AML monitoring across the bank and the Yuh app. May 2023. | No figures. | Trade press |
-| [Amalgamated Bank (FIS)](https://www.fisglobal.com/insights/agentic-ai-slashes-aml-investigation-time-for-amalgamated-bank) | First bank to deploy the FIS AML Investigations Agent, built with support from Anthropic. It projects more than 90% less first-level review time; the key takeaways say up to 98%. The agent does not file reports or replace investigators. November 2026. | No measured results yet. | Projection |
-| [Standard Chartered](https://www.sc.com/en/press-release/weve-partnered-with-regulatory-technology-firm-silent-eight) | Silent Eight AI for name screening alerts since 2018. It recommends true or false matches with a plain-English narrative. | Not transaction monitoring; no figures. | Bank |
-| [Danske Bank](https://www.constellationr.com/research/danske-bank-fights-fraud-machine-learning-and-ai) | Machine learning ensemble models on top of the fraud rules engine cut false positives by 20% to 30%. | Fraud, not AML. The rest of the report is behind a paywall. | Analyst report |
-
-## Products
-
-| Product | What the source says | Claimed by |
+| Bank | What the source says | Claimed by |
 |---|---|---|
-| [Lucinity Luci](https://prnewswire.com/news-releases/luci-the-copilot-lucinity-unleashes-a-new-era-of-productivity-in-financial-crime-prevention-301843473.html) | Generative AI copilot on Azure OpenAI, launched June 2023; customer trials with Arion Bank and Currencycloud. A [Datos Insights award release](https://prnewswire.com/news-releases/lucinity-wins-2023-aml-impact-award-for-best-financial-crime-investigation-and-reporting-innovation-by-datos-insights-301926185.html) cites a case study: from 2 h 47 min to 29 min per investigation. | Vendor |
-| [SymphonyAI Sensa Copilot](https://symphonyai.com/resources/blog/financial-services/symphonyai-sensa-netreveal-unveils-trailblazing-generative-ai-driven-investigator-assistant) | Investigator assistant; up to 70% less time on new alerts according to initial users. | Vendor |
-| [Oracle FCCM AI Investigator](https://docs.oracle.com/en/cloud/saas/readiness/financial-services/2025/fccm-2511/2511-fccm-wn-f42833.htm) | Probabilistic recommendation per AML case and generated narratives (release 25.11). | Vendor documentation |
+| [Amalgamated Bank](https://fisglobal.gcs-web.com/news-releases/news-release-details/fis-aml-investigations-agent-now-commercially-available-help) | Design partner of the FIS AML Investigations Agent, built with support from Anthropic and available to US banks since October 2026. It gathers data for alert triage and does not file reports. The bank projects more than 90% less first-level review time, about 98% less second-level investigation time and more than 80% less time on report narratives. | Projection by the bank |
+| [BMO](https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-brings-agentic-ai-to-banking-with-anthropic-starting-with-financial-crimes) | In development with the same FIS agent, announced May 2026. No figures. | Vendor press release |
+| [HSBC](https://cloud.google.com/blog/topics/financial-services/how-hsbc-fights-money-launderers-with-artificial-intelligence) | Google Cloud AML AI against the previous rules-based system, UK and Hong Kong: 60% fewer alerts, 2 to 4 times more suspicious activity found, 12 months after go-live against 12 months before (November 2023). | Bank, on vendor blog |
+| [DBS](https://sg.news.yahoo.com/hitting-the-books-working-with-ai-davenport-miller-mit-press-150016191.html) | Up to 98% of rule alerts were false positives and one alert could take two hours or more. The rules stayed; a model scores every alert with an explanation. Analysts resolve about a third more cases in the same time. | Book excerpt (MIT Press) |
+| [Two unnamed Swiss banks (EY)](https://www.ey.com/en_ch/insights/managed-services/rethinking-transaction-monitoring-for-aml) | A private bank recalibrated multi-transaction scenarios; those alerts fell to about 3% of monitored transactions. A retail and commercial bank replaced uniform thresholds with thresholds per client segment; no figures. March 2026. | Consultancy |
+| [UBS](https://insights.economistenterprise.com/technology-innovation/enterprise-ai-in-action/how-ubs-is-rewiring-for-the-age-of-ai) | In KYC, AI filters out false-positive negative-news alerts caused by people sharing a name. [608 AI use cases in production](https://aiweekly.co/alerts/ubs-reports-12700-employee-ai-agents-608-live-use-cases) by Q3 2026. No AI in transaction monitoring described in public. | Bank, in earnings release and press |
+| [PostFinance](https://kellerhals-carrard.ch/en/deals/kellerhals-carrard-advises-post-finance-on-ai-supported-transaction-monitoring) | In-house machine learning that evaluates and prioritises suspicious transactions. No figures. | Law firm |
+| [Zürcher Kantonalbank](https://vyntra.com/blog/case-study-zurich-kantonalbank-switzerland/) | NetGuardians models for payment fraud (not AML), live June 2021: from about 800 false alerts a day to up to 700, while screening more transactions. | Bank, in vendor case study |
 
-## Regulation and supervision
+## AI agents for alert investigation (2026)
 
-- **AMLA Art. 6 para. 2.** The background and purpose of unusual transactions must be clarified.
-- **AMLO-FINMA Art. 14.** Banks set criteria for higher-risk transactions, for example the amount of assets and significant deviations from the usual type, volume or frequency. Assets above CHF 100,000 physically brought in at the start of a relationship are always higher risk. [English translation, status 2019](https://www.gkb.ch/de/Documents/Regulatorische-Unterlagen/Geldwaescherei_Verordnung_en.pdf); check the current text on fedlex.admin.ch.
-- **AMLO-FINMA Art. 20.** Monitoring must use an IT-based system, and flagged transactions must be analysed within a reasonable time.
+| Product | What it does | Evidence |
+|---|---|---|
+| [FIS AML Investigations Agent](https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-brings-agentic-ai-to-banking-with-anthropic-starting-with-financial-crimes) | Assembles data across systems and drafts the case; investigators keep review, escalation and filing | Amalgamated projection above |
+| [Nasdaq Verafin Agentic AML Analyst](https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-verafin-announces-expansion-its-agentic-ai-workforce) | Triages AML alerts; announced June 2026 | No figures |
+| [Genpact Transaction Monitoring Analyst](https://www.prnewswire.com/news-releases/genpact-launches-banking-analyst-suite-agentic-ai-for-regulated-banking-operations-302833386.html) | Coordinated agents for routine alert investigations, with an audit trail; available since July 2026 | No figures |
+
+A [December 2026 benchmark](https://truthtechnologies.com/ai-aml-investigations-benchmark/) gave 14 general-purpose models 79 real, anonymised first-level alerts. The best model passed 43%; the models matched the analyst's escalation decision in 65% of attempts, but only 28% also met the documentation standard. A vendor of AML agents set and graded it.
+
+## Law and supervision
+
+- **AMLA Art. 6 para. 2.** The background and purpose of an unusual transaction must be clarified.
+- **AMLO-FINMA Art. 14.** Banks set criteria for higher-risk transactions, static (such as the amount) and dynamic (deviations from the usual type, volume or frequency). [English translation, status 2019](https://www.gkb.ch/de/Documents/Regulatorische-Unterlagen/Geldwaescherei_Verordnung_en.pdf); check the current text on fedlex.admin.ch.
+- **AMLO-FINMA Art. 20.** Monitoring runs on an IT system, and flagged transactions are analysed within a reasonable time.
 - **AMLO-FINMA Art. 13 para. 3.** A relationship with a foreign PEP is always higher risk.
-- **[FINMA findings from 2024 on-site reviews](https://www.finma.ch/en/documentation/dossier/dossier-geldwaeschereibekaempfung/geldwaeschereiaufsicht-erkenntnisse-aus-den-vor-ort-kontrollen/):**
-  - Alert analysis was often too slow.
-  - Some systems lacked a combination of static and dynamic criteria.
-  - Plausibility checks were not critical enough.
-  - FINMA expects transaction alerts and relationship risk to inform each other.
-- **[FINMA enforcement against Julius Bär](https://www.finma.ch/en/news/2026/09/20260929-mm-enforcementverfahren/)** (29 Sep 2026, not yet legally binding):
-  - The bank did not adequately verify the origin of assets.
-  - It did not review negative media rigorously enough.
-  - It breached its reporting obligations.
-  - FINMA is confiscating around CHF 10 million of profits.
-- **[Partially revised AMLO-FINMA](https://www.finma.ch/en/news/2026/11/20261110-mm-gwv-finma)** takes effect on 1 January 2027.
-- **Wolfsberg Group.** The [2024 statement](https://wolfsberg-group.org/resources/203/202) encourages banks to move beyond traditional transaction monitoring. The [2025 Part II](https://wolfsberg-group.org/news/the-wolfsberg-group-publishes-its-second-statement-on-effective-monitoring-for-suspicious-activity) sets three pillars: transition and validation, balancing model risk with financial crime risk, and explainability.
-
-## Corrections made while re-checking
-
-- HSBC: the figures cover the UK and Hong Kong and compare against the previous rules-based system. The earlier wording "replaced rules" and "piloted 2021" was not supported by the source and was removed.
-- Zürcher Kantonalbank: the source does give figures (about 800 false alerts a day before, up to 700 after). The earlier wording "no figure given" was wrong.
-- Standard Chartered: Silent Eight is used for name screening, not transaction monitoring. This is now stated.
-- NetGuardians 85%: the figure is marked as vendor-wide and most likely fraud.
+- **[FINMA on-site reviews, 2024](https://www.finma.ch/en/documentation/dossier/dossier-geldwaeschereibekaempfung/geldwaeschereiaufsicht-erkenntnisse-aus-den-vor-ort-kontrollen/).** Alert analysis was often too slow, some systems lacked a mix of static and dynamic criteria, and plausibility checks were not critical enough.
+- **[FINMA Guidance 08/2024](https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/).** Governance for AI: inventory, risk classification, data quality, testing, explainability and independent review.
+- **[FINMA Risk Monitor 2026](https://report.finma.ch/en/risk-monitor/2026/principal-risks/money-laundering-and-terrorist-financing).** AI creates new laundering risks; how well transaction monitoring works is a supervisory focus.
+- **[FINMA against Julius Bär](https://www.finma.ch/en/news/2026/09/20260929-mm-enforcementverfahren/)**, 29 September 2026, not yet legally binding: origin of assets not verified, negative media not reviewed with enough rigour, reporting duty breached.
+- **[FinCEN against UBS Financial Services](https://www.amlintelligence.com/2026/08/breaking-ubs-fined-record-125m-by-fincen-over-willful-aml-breaches/)** (US broker-dealer), August 2026: USD 125m for over 50,000 FX wires left without proper monitoring, a gap first fined in 2018.
+- **[Revised AMLO-FINMA](https://www.finma.ch/en/news/2026/11/20261110-mm-gwv-finma)** takes effect on 1 January 2027.
+- **Wolfsberg Group.** [Part I (2024)](https://wolfsberg-group.org/resources/203/202) and [Part II (2025)](https://wolfsberg-group.org/news/the-wolfsberg-group-publishes-its-second-statement-on-effective-monitoring-for-suspicious-activity) on moving beyond traditional transaction monitoring, with validation, model risk and explainability.

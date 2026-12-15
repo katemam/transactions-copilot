@@ -49,11 +49,10 @@ test('every research row has an https source', () => {
   for (const s of research.sources) assert.match(s[1], /^https:\/\//, s[0]);
 });
 
-test('projections and vendor claims are labelled as such', () => {
+test('projections and consultancy cases are labelled as such', () => {
   const amalgamated = research.banks.find((b) => b[0].startsWith('Amalgamated'));
   assert.match(amalgamated[6], /Projection/);
-  const ng = research.banks.find((b) => b[0].startsWith('Pictet'));
-  assert.equal(ng[6], 'Vendor');
+  for (const b of research.banks.filter((x) => /unnamed/.test(x[0]))) assert.equal(b[6], 'Consultancy', b[0]);
 });
 
 // House style: no em dashes anywhere in the repository text.

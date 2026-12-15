@@ -157,3 +157,19 @@ test('the bank-wide floor comes from one config', () => {
   assert.ok(!higher.some((c) => c.client.name === 'M. Bianchi'), 'Bianchi was raised only by the floor');
   assert.ok(higher.some((c) => c.client.name === 'L. Haddad'), 'profile triggers do not depend on the floor');
 });
+
+test('the French version gives the same routes, flags and citation results as the English one', async () => {
+  const { localizeFr } = await import('../src/data/demo.fr.js');
+  const en = buildQueue(data);
+  const fr = buildQueue(localizeFr(data), undefined, 'fr');
+  assert.equal(fr.length, en.length);
+  en.forEach((c, i) => {
+    const f = fr[i];
+    assert.equal(f.id, c.id);
+    assert.equal(f.route, c.route, c.client.name);
+    assert.equal(f.verified.length, c.verified.length, `${c.client.name}: every French quote must be found in its French document`);
+    assert.equal(f.dropped.length, c.dropped.length, c.client.name);
+    assert.deepEqual(f.checks.map((k) => [k.id, k.status, k.severity]), c.checks.map((k) => [k.id, k.status, k.severity]), c.client.name);
+    assert.equal(f.lifecycle.length, c.lifecycle.length, c.client.name);
+  });
+});

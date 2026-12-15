@@ -9,7 +9,7 @@ How the pattern in this demo would run inside a private bank, and why each part 
 3. **The model cannot lower the bar.** A routing floor from the rules limits what the model may suggest.
 4. **Every statement has a source.** Quotes are verified against the client file before display.
 5. **A person decides.** No case is closed and no report is filed by the system.
-6. **Client data stays on approved infrastructure.**
+6. **Client data stays on approved infrastructure.** Client-identifying data never goes to an external API.
 
 ## Triggers
 
@@ -49,7 +49,7 @@ flowchart TB
 | Case orchestrator | Groups alerts of one client within a window into one case, runs the steps in order, retries safely | Idempotent per alert id |
 | Context service | Fetches the transactions, the profile, the documents and the RM notes the case needs | Read-only service account, least privilege, only the client in the case |
 | Rules and policy | Profile triggers, checks, hard and soft flags, routing floor, evidence rule, four-eyes | Versioned like code; each change approved by Compliance and tested on history |
-| Approved model | Reads the context and returns a draft, a proposed route and citations | Bank-hosted, or an endpoint approved by the bank; no client data used for training |
+| Approved model | Reads the context and returns a draft, a proposed route and citations | Runs on infrastructure the bank has approved; no client-identifying data to external APIs and none used for training |
 | Gates | Validate the output schema, verify each quote, apply the floor | A failed gate never blocks the analyst; it removes the bad part and logs why |
 | Case UI | Shows checks, draft, sources and decision buttons | The analyst can edit the rationale; edits are logged |
 | Audit store | Every step, every input version, every decision | Insert-only table, no update or delete grants; hash chain as a second control |

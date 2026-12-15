@@ -9,7 +9,9 @@ export const OLIVE = '#a9c47f'; // olive (ask RM)
 export const MUTED = '#b9d3dc';
 
 // Exhibit frame: number, action title (the takeaway), optional subtitle, body, source.
-export const exhibit = (n, title, sub, body, source) => `<section class="glass card exh in"><div class="exh-h"><div class="exh-n">Exhibit ${n}</div><h2 class="exh-t">${title}</h2>${sub ? `<div class="exh-s">${sub}</div>` : ''}</div><div class="exh-b">${body}</div>${source ? `<div class="exh-src">${source}</div>` : ''}</section>`;
+let EXHIBIT = 'Exhibit';
+export const setExhibitWord = (w) => { EXHIBIT = w; };
+export const exhibit = (n, title, sub, body, source) => `<section class="glass card exh in"><div class="exh-h"><div class="exh-n">${EXHIBIT} ${n}</div><h2 class="exh-t">${title}</h2>${sub ? `<div class="exh-s">${sub}</div>` : ''}</div><div class="exh-b">${body}</div>${source ? `<div class="exh-src">${source}</div>` : ''}</section>`;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -29,11 +31,6 @@ export function segbar(parts) {
   <div class="sb-leg">${parts.map((p) => `<span><i style="background:${p.color}"></i>${esc(p.label)} <b>${p.value}</b></span>`).join('')}</div></div>`;
 }
 
-// Vertical timeline. events: [{year, title, text, kind}] kinds map to colors.
-export function timeline(events, kinds) {
-  return `<div class="tlv"><div class="tlv-leg">${Object.entries(kinds).map(([k, v]) => `<span><i style="background:${v.color}"></i>${esc(v.label)}</span>`).join('')}</div><ol>${events.map((e, i) => `<li style="--d:${i * 80}ms"><span class="tlv-y">${e.year}</span><span class="tlv-dot" style="background:${kinds[e.kind].color}"></span><div><b>${esc(e.title)}</b><p>${esc(e.text)}</p></div></li>`).join('')}</ol></div>`;
-}
-
 // Animated pipeline: nodes with a travelling pulse.
 export function flow(nodes) {
   return `<div class="flow" role="list">${nodes.map((n, i) => `<div class="flow-n${n.accent ? ' acc' : ''}" role="listitem" style="--i:${i}">${n.icon}<b>${esc(n.title)}</b><span>${esc(n.text)}</span></div>${i < nodes.length - 1 ? '<div class="flow-a" aria-hidden="true"><i></i></div>' : ''}`).join('')}</div>`;
@@ -42,7 +39,7 @@ export function flow(nodes) {
 // After render: start bar animations, count-ups and the shared tooltip.
 export function animate(root) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll('.hb,.sb,.tlv,.apbar,.bl,.ac,.lp').forEach((el) => el.classList.add('go'))));
+  requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll('.hb,.sb,.bl,.ac,.lp').forEach((el) => el.classList.add('go'))));
   root.querySelectorAll('[data-count]').forEach((el) => {
     const to = Number(el.dataset.count);
     const dec = Number(el.dataset.dec || 0);

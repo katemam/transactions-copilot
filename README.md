@@ -4,7 +4,7 @@ A working demo about **transactions that go beyond what a private banking client
 
 ![Overview](docs/screenshot.png)
 
-**Live demo:** https://transactions-copilot.vercel.app
+**Live demo:** https://transactions-copilot.vercel.app, in English and French (switch in the header, or add `?lang=fr`).
 
 > Fictional data only. Not affiliated with any bank. Model drafts are pre-generated; everything else runs live in the browser.
 
@@ -23,7 +23,7 @@ A working demo about **transactions that go beyond what a private banking client
 
 The app opens on an overview with three cases to try and a clear split between what runs live and what is scripted. The research itself is in a separate note; the demo shows the approach working.
 
-**Why the drafts are scripted.** Models used in a bank must be approved, so the demo shows the control layer around the model. Connecting a model means replacing one line in `src/engine/pipeline.js` (the line that loads the draft), as long as the model returns the same fixed format.
+**Why the drafts are scripted.** Models used in a bank must be approved, so the demo shows the control layer around the model. In a bank, the model would run on infrastructure the bank has approved, and client-identifying data would never go to an external API. Connecting a model means replacing one line in `src/engine/pipeline.js` (the line that loads the draft), as long as the model returns the same fixed format.
 
 ## The trigger: a threshold per client
 
@@ -78,8 +78,10 @@ People take every decision.
 - **A routing floor set by code.** The model may suggest a stricter route, never a looser one. A close needs a verified document for every soft flag, and closing a higher-risk relationship needs a second reviewer.
 - **The client lifecycle link.** Each decision proposes what changes in the profile: expected amount, countries, a source-of-wealth addendum, or an ad hoc review.
 - **A hash-chained audit log.**
-- **Research.** What banks and vendors have published about AI in transaction monitoring. Every figure links to its source and says who makes the claim.
 - **A threshold lab.** It compares static and dynamic rules on synthetic data. I built both the data and the rules, so it **illustrates the mechanism and is not evidence** of real performance.
+- **English and French.** The engine writes its checks, routes and proposals in both languages, and a test checks that both give the same outcome for every case.
+
+What banks and vendors have published about AI in transaction monitoring is in [docs/RESEARCH.md](docs/RESEARCH.md); every figure links to its source and says who makes the claim.
 
 ## What is real and what is scripted
 
@@ -91,7 +93,7 @@ People take every decision.
 | Lifecycle proposals | Real code, `src/engine/lifecycle.js` |
 | Audit hash chain | Real code, `src/engine/audit.js` |
 | Threshold lab | Real code on synthetic data, `src/engine/lab.js`; illustration only |
-| Model drafts | **Pre-generated** and stored in `src/data/demo.js` in the shape a model would return. No model is called. |
+| Model drafts | **Pre-generated** and stored in `src/data/demo.js` (French in `demo.fr.js`) in the shape a model would return. No model is called. |
 | Clients, documents, jurisdictions "E" and "H" | **Fictional**. Vietnam appears only as a country missing from a client's profile, with no risk rating. |
 
 ## Quick start
@@ -101,7 +103,7 @@ Requires Node.js 18 or later.
 ```bash
 npm install      # only esbuild, for the single-file build
 npm run dev      # http://localhost:3000
-npm test         # 29 unit tests, node:test, no extra dependencies
+npm test         # 30 unit tests, node:test, no extra dependencies
 npm run build    # dist/index.html, one self-contained file
 ```
 
@@ -123,18 +125,22 @@ src/
     lab.js         synthetic book and rule comparison (illustration)
   data/
     demo.js        fictional clients and profiles, ledger, documents, model drafts
-    research.js    public sources, re-checked 15 Dec 2026
+    demo.fr.js     the same data in French
+    research.js    law and public sources, re-checked 15 Dec 2026
+  i18n/
+    ui.js          interface text, English and French
+    engine.js      sentences the engine writes, English and French
   ui/
-    app.js         views and routing (no framework)
-    charts.js      bars, timeline, flow, tooltips (no library)
-    art.js         charcoal backdrops, line illustrations, barcode charts (SVG, no images)
+    app.js         views, routing and language switch (no framework)
+    charts.js      bars, flow, tooltips (no library)
+    art.js         illustrations and small charts (SVG, no images)
     icons.js       icon set drawn for this project
   styles.css
 tests/             node:test
 scripts/           build and local server
 docs/
   ARCHITECTURE.md  how this would run inside a bank
-  RESEARCH.md      sources and what each one does and does not say
+  RESEARCH.md      what banks, vendors and supervisors have published, with sources
 ```
 
 ## Design decisions

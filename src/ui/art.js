@@ -5,24 +5,6 @@
 let uid = 0;
 const id = (p) => `${p}${++uid}`;
 
-// Plain teal ombre backdrop.
-export function contours(seed = 7) {
-  const g = id('cg');
-  return `<svg class="art-bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-   <linearGradient id="${g}b" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#173f3a"/><stop offset=".5" stop-color="#28645c"/><stop offset="1" stop-color="#9fb8b3"/></linearGradient>
-   <radialGradient id="${g}r" cx=".85" cy=".05" r=".7"><stop offset="0" stop-color="#cfe6e0" stop-opacity=".3"/><stop offset="1" stop-color="#cfe6e0" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1200" height="700" fill="url(#${g}b)"/>
-  <rect width="1200" height="700" fill="url(#${g}r)"/>
-  </svg>`;
-}
-
-// Thin rule to separate sections.
-export function band(color = 'rgba(207,230,224,.6)') {
-  return `<hr class="band" style="border:0;border-top:1px solid ${color}" aria-hidden="true">`;
-}
-
 // Area chart with a comparison line and a dotted grid.
 export function areaChart(values, compare, { h = 120, w = 600, label } = {}) {
   const g = id('ag');
@@ -61,7 +43,8 @@ function defs(p) {
 }
 
 // The profile as an envelope: normal transfers inside, two cases outside.
-export function illoProfile() {
+const ILLO_EN = { profile: 'CLIENT PROFILE', threshold: 'Profile threshold', flat: 'Flat CHF 1m rule: sees neither alert', axis: 'Amount per transfer, CHF', inProfile: 'Countries in the profile', notInProfile: 'Not in the profile', above: 'Amount above the profile', aboveEg: 'for example CHF 600k to Germany', country: 'New country', countryEg: 'CHF 180k to Vietnam', k250: '250k', m1: '1m', aria: 'One client’s profile as a box of countries and amounts: one transfer goes above the profile threshold, another goes to a country outside the profile; both stay below a flat CHF 1m line' };
+export function illoProfile(X = ILLO_EN) {
   // One client's profile as a box: countries on the x axis, amount per transfer on the y axis.
   // Numbers follow Meier Textil AG in the demo: CHF 250k per transfer, suppliers in CH, DE and AT.
   const W = 600, H = 330, L = 92, R = 560, T = 26, B = 270;
@@ -72,52 +55,32 @@ export function illoProfile() {
   const dots = [[0, 120], [0, 170], [0, 205], [1, 150], [1, 90], [1, 210], [1, 55], [2, 130], [2, 70], [2, 200], [0, 95], [2, 40]]
     .map(([i, v], k) => `<circle cx="${cx(i) + ((k % 3) - 1) * 18}" cy="${y(v * 1000)}" r="4.5" fill="#003b5c"/>`).join('');
   const above = { x: cx(1), y: y(600_000) }, vn = { x: cx(3), y: y(180_000) };
-  return `<svg class="illo" viewBox="0 0 ${W} ${H}" role="img" aria-label="One client's profile as a box of countries and amounts: one transfer goes above the profile threshold, another goes to a country outside the profile; both stay below a flat CHF 1m line">
+  return `<svg class="illo" viewBox="0 0 ${W} ${H}" role="img" aria-label="${X.aria}">
   <rect width="${W}" height="${H}" fill="#fff"/>
   <rect x="${cx(0) - 46}" y="${thr}" width="${cx(2) - cx(0) + 92}" height="${B - thr}" fill="#eaf6c7" stroke="#007a53" stroke-width="1.5"/>
-  <text x="${cx(0) - 40}" y="${B - 8}" ${font} font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#007a53">CLIENT PROFILE</text>
+  <text x="${cx(0) - 40}" y="${B - 8}" ${font} font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#007a53">${X.profile}</text>
   <line x1="${L}" x2="${R}" y1="${thr}" y2="${thr}" stroke="#001e2e" stroke-width="1.3" stroke-dasharray="6 4"/>
-  <text x="${L - 8}" y="${thr + 4}" ${font} font-size="11" text-anchor="end" fill="#001e2e">250k</text>
-  <text x="${cx(2) + 52}" y="${thr - 7}" ${font} font-size="11" fill="#001e2e">Profile threshold</text>
+  <text x="${L - 8}" y="${thr + 4}" ${font} font-size="11" text-anchor="end" fill="#001e2e">${X.k250}</text>
+  <text x="${cx(2) + 52}" y="${thr - 7}" ${font} font-size="11" fill="#001e2e">${X.threshold}</text>
   <line x1="${L}" x2="${R}" y1="${m1}" y2="${m1}" stroke="#8a9093" stroke-width="1.2" stroke-dasharray="2 3"/>
-  <text x="${L - 8}" y="${m1 + 4}" ${font} font-size="11" text-anchor="end" fill="#545859">1m</text>
-  <text x="${R}" y="${m1 - 7}" ${font} font-size="11" text-anchor="end" fill="#545859">Flat CHF 1m rule: sees neither alert</text>
+  <text x="${L - 8}" y="${m1 + 4}" ${font} font-size="11" text-anchor="end" fill="#545859">${X.m1}</text>
+  <text x="${R}" y="${m1 - 7}" ${font} font-size="11" text-anchor="end" fill="#545859">${X.flat}</text>
   <line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="#001e2e" stroke-width="1"/><line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#001e2e" stroke-width="1"/>
   <text x="${L - 8}" y="${B + 4}" ${font} font-size="11" text-anchor="end" fill="#545859">0</text>
-  <text x="20" y="${(T + B) / 2}" ${font} font-size="11" fill="#545859" transform="rotate(-90 20 ${(T + B) / 2})" text-anchor="middle">Amount per transfer, CHF</text>
+  <text x="20" y="${(T + B) / 2}" ${font} font-size="11" fill="#545859" transform="rotate(-90 20 ${(T + B) / 2})" text-anchor="middle">${X.axis}</text>
   ${cols.map((c, i) => `<text x="${cx(i)}" y="${B + 18}" ${font} font-size="11.5" font-weight="${i === 3 ? 700 : 500}" text-anchor="middle" fill="${i === 3 ? '#41748d' : '#001e2e'}">${c}</text>`).join('')}
-  <text x="${(cx(0) + cx(2)) / 2}" y="${B + 36}" ${font} font-size="10.5" text-anchor="middle" fill="#545859">Countries in the profile</text>
-  <text x="${cx(3)}" y="${B + 36}" ${font} font-size="10.5" text-anchor="middle" fill="#41748d">Not in the profile</text>
+  <text x="${(cx(0) + cx(2)) / 2}" y="${B + 36}" ${font} font-size="10.5" text-anchor="middle" fill="#545859">${X.inProfile}</text>
+  <text x="${cx(3)}" y="${B + 36}" ${font} font-size="10.5" text-anchor="middle" fill="#41748d">${X.notInProfile}</text>
   <line x1="${(cx(2) + cx(3)) / 2 + 8}" x2="${(cx(2) + cx(3)) / 2 + 8}" y1="${T + 40}" y2="${B}" stroke="#d7dcdd" stroke-width="1"/>
   ${dots}
   <circle cx="${above.x}" cy="${above.y}" r="13" fill="none" stroke="#d4ec8e" stroke-width="5"/><circle cx="${above.x}" cy="${above.y}" r="6.5" fill="#003b5c"/>
   <line x1="${above.x + 16}" x2="${above.x + 40}" y1="${above.y}" y2="${above.y}" stroke="#003b5c"/>
-  <text x="${above.x + 44}" y="${above.y - 2}" ${font} font-size="12" font-weight="600" fill="#001e2e">Amount above the profile</text>
-  <text x="${above.x + 44}" y="${above.y + 13}" ${font} font-size="10.5" fill="#545859">for example CHF 600k to Germany</text>
+  <text x="${above.x + 44}" y="${above.y - 2}" ${font} font-size="12" font-weight="600" fill="#001e2e">${X.above}</text>
+  <text x="${above.x + 44}" y="${above.y + 13}" ${font} font-size="10.5" fill="#545859">${X.aboveEg}</text>
   <circle cx="${vn.x}" cy="${vn.y}" r="13" fill="none" stroke="#d4ec8e" stroke-width="5"/><circle cx="${vn.x}" cy="${vn.y}" r="6.5" fill="#41748d"/>
   <line x1="${vn.x}" x2="${vn.x}" y1="${vn.y - 16}" y2="${vn.y - 34}" stroke="#41748d"/>
-  <text x="${vn.x}" y="${vn.y - 52}" ${font} font-size="12" font-weight="600" text-anchor="middle" fill="#001e2e">New country</text>
-  <text x="${vn.x}" y="${vn.y - 38}" ${font} font-size="10.5" text-anchor="middle" fill="#545859">CHF 180k to Vietnam</text>
-  </svg>`;
-}
-
-// The process: one alert, a question, two exits.
-export function illoPath() {
-  const p = id('pp');
-  return `<svg class="illo" viewBox="0 0 520 340" role="img" aria-label="Illustration: one alert, clarified, then closed with an updated profile or sent to Compliance">
-  <defs><pattern id="${p}g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b9d3dc"/></pattern>
-   <pattern id="${p}h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#a9c47f" stroke-width="1"/></pattern></defs>
-  <rect width="520" height="340" fill="#f7fbef"/><rect width="520" height="340" fill="url(#${p}g)"/>
-  <rect x="28" y="154" width="92" height="32" fill="#fff" stroke="#003b5c"/><text x="74" y="175" text-anchor="middle" class="il-c">Alert</text>
-  <line x1="120" y1="170" x2="196" y2="170" stroke="#003b5c" stroke-width="1.2"/><path d="M190 165 L198 170 L190 175" fill="none" stroke="#003b5c" stroke-width="1.2"/>
-  <rect x="200" y="120" width="100" height="100" fill="#eaf6c7"/><rect x="200" y="120" width="100" height="100" fill="url(#${p}h)" opacity=".55"/>
-  <rect x="200" y="120" width="100" height="100" fill="none" stroke="#007a53" stroke-width="1.5"/>
-  <text x="250" y="186" text-anchor="middle" class="il-q">?</text>
-  <text x="250" y="240" text-anchor="middle" class="il-t">CLARIFY</text>
-  <g fill="none" stroke-width="1.3"><path d="M300 150 C 340 150, 350 86, 380 86" stroke="#007a53"/><path d="M300 190 C 340 190, 350 254, 380 254" stroke="#003b5c"/></g>
-  <rect x="380" y="70" width="124" height="32" fill="#007a53"/><text x="442" y="91" text-anchor="middle" class="il-w">Close, update profile</text>
-  <rect x="380" y="238" width="124" height="32" fill="#003b5c"/><text x="442" y="259" text-anchor="middle" class="il-w">Compliance, MROS</text>
-  <text x="442" y="122" text-anchor="middle" class="il-t">PLAUSIBLE</text><text x="442" y="290" text-anchor="middle" class="il-t">NOT PLAUSIBLE</text>
+  <text x="${vn.x}" y="${vn.y - 52}" ${font} font-size="12" font-weight="600" text-anchor="middle" fill="#001e2e">${X.country}</text>
+  <text x="${vn.x}" y="${vn.y - 38}" ${font} font-size="10.5" text-anchor="middle" fill="#545859">${X.countryEg}</text>
   </svg>`;
 }
 

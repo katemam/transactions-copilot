@@ -2,23 +2,24 @@
 import { detectCases, runChecks, routingFloor, finalRoute, priorExceedances, DEFAULTS } from './rules.js';
 import { verifyCitations } from './citations.js';
 import { lifecycleActions } from './lifecycle.js';
+import { msg } from '../i18n/engine.js';
 
-export function buildQueue(data, cfg = DEFAULTS) {
+export function buildQueue(data, cfg = DEFAULTS, lang = 'en') {
   const window = data.ledger.filter((t) => t.date >= data.QUEUE_FROM);
   const cases = detectCases(window, data.clients, cfg);
   return cases.map((k, i) => {
     const client = data.clients.find((c) => c.id === k.clientId);
-    const checks = runChecks(k, client, data.ledger, data.countries, cfg);
-    const floor = routingFloor(checks);
+    const checks = runChecks(k, client, data.ledger, data.countries, cfg, lang);
+    const floor = routingFloor(checks, lang);
     const draft = data.drafts[client.id];
-    const { verified, dropped } = verifyCitations(draft.citations, data.documents, client.id);
-    const { route, notes } = finalRoute(draft.modelRoute, floor, verified);
+    const { verified, dropped } = verifyCitations(draft.citations, data.documents, client.id, lang);
+    const { route, notes } = finalRoute(draft.modelRoute, floor, verified, lang);
     const txns = k.txnIds.map((id) => data.ledger.find((t) => t.id === id));
     let rmRequest = draft.rmRequest;
     if (route === 'ask' && !rmRequest) {
       const open = (floor.needsEvidence || []).filter((id) => !verified.some((c) => (c.mitigates || []).includes(id)));
       const asks = checks.filter((c) => open.includes(c.id)).map((c) => c.ask);
-      rmRequest = `Please provide a document that confirms ${asks.join(', and ')}.`;
+      rmRequest = msg(lang).rmRequest(asks);
     }
     const prior = priorExceedances(client, data.ledger, k.firstDate, cfg);
     return {
@@ -39,7 +40,7 @@ export function buildQueue(data, cfg = DEFAULTS) {
       route,
       notes,
       rmRequest,
-      lifecycle: lifecycleActions(route, checks, client, prior),
+      lifecycle: lifecycleActions(route, checks, client, prior, lang),
     };
   });
 }
