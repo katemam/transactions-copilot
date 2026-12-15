@@ -88,6 +88,7 @@ The final route is the stricter of the model's route and the floor. Closing a hi
 ## Security
 
 - **Documents are data, not instructions.** Text inside a client document that tries to steer the model ("ignore previous instructions") has no effect on the floor, because the floor is computed without the model. The citation gate also limits what the model can claim.
+- **Quotes, not authenticity.** The citation gate proves that a quoted document is in the client file, not that the document is genuine. Checking originals stays with the RM and the analyst.
 - **Minimal context.** Only the documents of the client in the case are sent, and only the fields the step needs.
 - **Separate identities.** The analyst and the second reviewer must be different users; the system checks this, not the UI.
 - **No outbound calls** other than to the approved model endpoint.
