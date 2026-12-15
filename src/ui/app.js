@@ -51,6 +51,7 @@ const TONE = { close: 't-brand', ask: 't-med', esc: 't-high' };
 const badge = (t, txt, dot) => `<span class="badge ${t}${dot ? ' dotb' : ''}">${esc(txt)}</span>`;
 const riskB = (r) => (r === 'higher' ? badge('t-high', T.risk.higher) : badge('t-low', T.risk.standard));
 const hdr = (eb, t, d) => `<header class="hdr in">${eb ? `<div class="eyebrow">${eb}</div>` : ''}<h1>${t}</h1>${d ? `<p>${d}</p>` : ''}</header>`;
+const mHide = (h) => h.replace('class="', 'class="m-hide ');
 const card = (title, aside, body, ic) => `<section class="glass card in"><div class="ch"><b>${ic ? icon(ic, 18) : ''}${title}</b>${aside ? `<span>${aside}</span>` : ''}</div><div class="cb">${body}</div></section>`;
 const a = (url, text) => (url.startsWith('#') ? `<a href="${url}">${esc(text)}</a>` : `<a href="${url}" target="_blank" rel="noopener">${esc(text)}</a>`);
 const ratioOf = (c) => Math.max(...c.txns.map((t) => t.amountCHF)) / c.client.expected.maxSingleCHF;
@@ -125,12 +126,12 @@ function vLab() {
   `<section class="glass card answer in"><h2>${icon('warn', 18)} ${T.labRead}</h2><p>${T.labP1}</p><p>${T.labP2(a(URLS.finmaFindings, 'FINMA'))}</p></section>
   <div class="ctrl in"><label>${T.labStatic} ${segBtn('threshold', [250_000, 500_000, 1_000_000, 2_000_000, 5_000_000], T.short)}</label><label>${T.labDyn(segBtn('k', [2, 3, 5], (v) => `${v}×`))}</label></div>
   ${exhibit(4, T.ex4Title(T.chf(state.lab.threshold), rows[0].caught.length, rows[4].caught.length, rows[4].cases), T.ex4Sub, `<div class="two"><div><div class="note" style="margin-bottom:10px">${T.casesToReview}</div>${hbars({ rows: rows.map((r) => ({ label: r.label, value: r.cases, color: r.key === 'flat' || r.key === 'tuned' ? undefined : MUTED, tip: T.tipCases(r.label, r.cases, r.noise) })), color: S2 })}</div><div><div class="note" style="margin-bottom:10px">${T.caughtOf10}</div>${hbars({ rows: rows.map((r) => ({ label: r.label, value: r.caught.length, color: r.key === 'flat' || r.key === 'tuned' ? undefined : MUTED, tip: T.tipCaught(r.label, r.caught.length, r.missed.join(', ')) })), max: 10, color: S2 })}</div></div>`, T.ex4Src)}
-  ${exhibit(5, T.ex5Title(flatN, profN), T.ex5Sub, `<div class="bc-wrap">${areaChart(rolling(sr.profile), rolling(sr.flat), { h: 170, w: 900, label: T.ex5Aria })}</div><div class="mock-leg" style="margin-top:8px"><span><i class="sw ar"></i>${T.legProfile}</span><span><i class="sw ln"></i>${T.legFlat}</span></div>`, T.ex5Src)}
-  <section class="glass card in"><div class="ch"><b>${icon('flask', 18)}${T.designs}</b><span>${T.designsAside}</span></div><div class="scroll"><table class="tbl"><thead><tr><th>${T.th.design}</th><th class="num">${T.th.cases}</th><th>${T.th.caught}</th><th class="num">${T.th.noise}</th><th class="num">${T.th.uhnw}</th></tr></thead><tbody>
+  ${mHide(exhibit(5, T.ex5Title(flatN, profN), T.ex5Sub, `<div class="bc-wrap">${areaChart(rolling(sr.profile), rolling(sr.flat), { h: 170, w: 900, label: T.ex5Aria })}</div><div class="mock-leg" style="margin-top:8px"><span><i class="sw ar"></i>${T.legProfile}</span><span><i class="sw ln"></i>${T.legFlat}</span></div>`, T.ex5Src))}
+  <section class="glass card in m-hide"><div class="ch"><b>${icon('flask', 18)}${T.designs}</b><span>${T.designsAside}</span></div><div class="scroll"><table class="tbl"><thead><tr><th>${T.th.design}</th><th class="num">${T.th.cases}</th><th>${T.th.caught}</th><th class="num">${T.th.noise}</th><th class="num">${T.th.uhnw}</th></tr></thead><tbody>
   ${rows.map((r) => `<tr class="${best && r.key === best.key ? 'best' : ''}"><td data-l="${T.th.design}">${esc(r.label)}</td><td class="num" data-l="${T.th.cases}">${r.cases}</td><td data-l="${T.th.caught}"><span class="dots" aria-hidden="true">${PLANTED.map((p) => `<i class="${r.caught.includes(p.key) ? 'on' : ''}"></i>`).join('')}</span>${T.ofTen(r.caught.length)}${r.missed.length ? `<div class="note">${T.missed(r.missed.join(', '))}</div>` : ''}</td><td class="num" data-l="${T.th.noise}">${r.noise}</td><td class="num" data-l="${T.th.uhnw}">${r.noiseUhnw}</td></tr>`).join('')}
   </tbody></table></div></section>
   <div class="cols" style="margin-top:16px">
-   ${card(T.planted, T.plantedAside, `<ol>${PLANTED.map((p) => `<li><b>${p.key}</b> ${esc(T.plantedLabel[p.key] || p.label)}</li>`).join('')}</ol>`)}
+   ${mHide(card(T.planted, T.plantedAside, `<ol>${PLANTED.map((p) => `<li><b>${p.key}</b> ${esc(T.plantedLabel[p.key] || p.label)}</li>`).join('')}</ol>`))}
    ${card(T.howRead, T.howReadAside, `<ul>${T.howReadList.map((x) => `<li>${x}</li>`).join('')}</ul>`)}
   </div>`;
 }
@@ -144,8 +145,8 @@ function vHow() {
   const lawRows = T.law || law.map((l) => [l.ref, l.text]);
   return hdr(T.howEyebrow, T.howTitle, T.howIntro) +
   `${exhibit(3, T.ex3Title, T.ex3Sub, processPath(), T.ex3Src)}
-  <div class="in" style="margin-bottom:16px">${flow(T.steps.map((x, i) => ({ icon: icon(['bell', 'scale', 'spark', 'shield', 'users'][i], 22), title: x[0], text: x[1], accent: i === 4 })))}</div>
-  ${card(T.arch, T.archAside, `<div class="arch">${T.archItems.map(([b, t], i) => `<div class="${i === 2 || i === 4 ? 'code' : i === 3 ? 'llm' : ''}"><b>${b}</b>${t}</div>`).join('')}</div><p class="note" style="margin:12px 0 0">${T.archNote}</p>`)}
+  <div class="in m-hide" style="margin-bottom:16px">${flow(T.steps.map((x, i) => ({ icon: icon(['bell', 'scale', 'spark', 'shield', 'users'][i], 22), title: x[0], text: x[1], accent: i === 4 })))}</div>
+  ${mHide(card(T.arch, T.archAside, `<div class="arch">${T.archItems.map(([b, t], i) => `<div class="${i === 2 || i === 4 ? 'code' : i === 3 ? 'llm' : ''}"><b>${b}</b>${t}</div>`).join('')}</div><p class="note" style="margin:12px 0 0">${T.archNote}</p>`))}
   <div class="cols" style="margin:16px 0">
    ${card(T.controls, '', `<ul>${T.controlsList.map((x) => `<li>${x}</li>`).join('')}</ul>`)}
    ${card(T.measure, T.measureAside, `<ul>${T.measureList.map((x) => `<li>${x}</li>`).join('')}</ul>`)}
@@ -207,7 +208,7 @@ function heroFrame() {
   for (const c of queue) routes[c.route]++;
   const top = queue.filter((c) => c.reasons.includes('profile_amount')).map((c) => ({ c, r: ratioOf(c) })).sort((x, y) => y.r - x.r).slice(0, 5);
   const tile = (ic, n, l) => `<div class="mt"><span class="mt-i">${icon(ic, 15)}</span><b>${n}</b><span>${l}</span></div>`;
-  return `<section class="hero-frame in" aria-label="${M.aria}">
+  return `<section class="hero-frame in m-hide" aria-label="${M.aria}">
    <div class="mock">
     <aside class="mock-side"><div class="mock-brand">Transactions Copilot</div>
      <ul class="mock-nav">${['layers', 'bell', 'users', 'search', 'chain'].map((ic, i) => `<li${i === 0 ? ' class="on"' : ''}>${icon(ic, 14)} ${M.nav[i]}</li>`).join('')}</ul>
@@ -245,7 +246,7 @@ function vSummary() {
   </div>
   ${heroFrame()}
   ${exhibit(1, T.ex1Title, T.ex1Sub(queue.length), profileBullets(), T.ex1Src)}
-  ${exhibit(2, T.ex2Title, T.ex2Sub, `<div class="bc-wrap">${illoProfile(T.illo)}</div>`, T.ex2Src(caseOf('C8')?.id || ''))}
+  ${mHide(exhibit(2, T.ex2Title, T.ex2Sub, `<div class="bc-wrap">${illoProfile(T.illo)}</div>`, T.ex2Src(caseOf('C8')?.id || '')))}
   <div class="acts in" style="margin:16px 0 8px"><a class="btn pri" href="#alerts" style="text-decoration:none">${icon('arrow', 16)} ${T.openCases}</a><a class="btn" href="#how" style="text-decoration:none">${T.nav.how}</a><a class="btn" href="#audit" style="text-decoration:none">${T.nav.audit}</a></div>`;
 }
 

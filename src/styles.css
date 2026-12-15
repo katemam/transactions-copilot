@@ -739,3 +739,10 @@ footer{max-width:1120px;padding:0 28px 32px;color:var(--muted)}
 .lang button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--brand)}
 .lang button+button{margin-left:4px}
 @media(max-width:767px){.lang{padding-bottom:6px}}
+
+.btn{white-space:nowrap}
+@media (max-width:700px){
+.m-hide{display:none!important}
+.card .ch{flex-wrap:wrap;row-gap:8px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+}
