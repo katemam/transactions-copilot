@@ -1,4 +1,4 @@
-// Public sources, re-checked on 14 Dec 2026. "Reported by" says who makes the
+// Public sources, re-checked on 15 Dec 2026. "Reported by" says who makes the
 // claim: bank, vendor, law firm, analyst or projection.
 
 const U = {
@@ -21,26 +21,38 @@ const U = {
   amloText: 'https://www.gkb.ch/de/Documents/Regulatorische-Unterlagen/Geldwaescherei_Verordnung_en.pdf',
   kcTm: 'https://kellerhals-carrard.ch/de/publikationen/ai-supported-transaction-monitoring',
   wolf24: 'https://wolfsberg-group.org/resources/203/202',
+  fisMay: 'https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-brings-agentic-ai-to-banking-with-anthropic-starting-with-financial-crimes',
+  fisGA: 'https://fisglobal.gcs-web.com/news-releases/news-release-details/fis-aml-investigations-agent-now-commercially-available-help',
+  verafin: 'https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-verafin-announces-expansion-its-agentic-ai-workforce',
+  genpact: 'https://www.prnewswire.com/news-releases/genpact-launches-banking-analyst-suite-agentic-ai-for-regulated-banking-operations-302833386.html',
+  ey: 'https://www.ey.com/en_ch/insights/managed-services/rethinking-transaction-monitoring-for-aml',
+  bench: 'https://truthtechnologies.com/ai-aml-investigations-benchmark/',
+  finmaRisk: 'https://report.finma.ch/en/risk-monitor/2026/principal-risks/money-laundering-and-terrorist-financing',
   wolf25: 'https://wolfsberg-group.org/news/the-wolfsberg-group-publishes-its-second-statement-on-effective-monitoring-for-suspicious-activity',
 };
 export const URLS = U;
 
 // [bank, url, country, what they did, approach, result, reported by]
 export const banks = [
+  ['Swiss private bank (unnamed)', U.ey, 'CH', 'Recalibrated complex multi-transaction scenarios with historical simulation and behavioural patterns (EY, 2026)', 'Recalibration', 'Multi-transaction alerts down to about 3% of monitored transactions', 'Consultancy'],
+  ['Swiss retail and commercial bank (unnamed)', U.ey, 'CH', 'Replaced uniform thresholds across very different client segments with segment-specific thresholds, using scenario simulation (EY, 2026)', 'Recalibration by segment', 'Clearer split between productive and unproductive alerts; no figures', 'Consultancy'],
   ['PostFinance', U.pf, 'CH', 'Built a machine learning application in-house that evaluates and prioritises suspicious transactions; described as a productive introduction', 'Scoring', 'Fewer false positives expected; no figures published', 'Law firm'],
   ['Zürcher Kantonalbank', U.zkb, 'CH', 'NetGuardians behaviour-based models for payment fraud; work started April 2021, live June 2021', 'Anomaly detection (fraud, not AML)', 'About 800 false alerts a day before, up to 700 after; more fraud stopped', 'Bank, in vendor case study'],
   ['Pictet, Lombard Odier', U.ng, 'CH', 'Named as users of NetGuardians software (2022)', 'Anomaly detection', 'NetGuardians clients cut false alerts by 85% or more; not bank-specific, most likely fraud', 'Vendor'],
   ['Swissquote', U.sq, 'CH', 'Chose NetGuardians for fraud and AML monitoring across the bank and the Yuh app (2023)', 'Machine learning monitoring', 'No figures', 'Trade press'],
   ['HSBC', U.hsbc, 'UK, Hong Kong', 'Google Cloud AML AI, compared with its previous rules-based monitoring', 'Machine learning detection', '2 to 4 times more suspicious activity found, 60% fewer alerts (12 months after go-live against 12 months before)', 'Bank, on vendor blog'],
   ['DBS', U.dbs, 'Singapore', 'Kept the rules; a model scores every rule alert with an explanation, plus network analysis and one platform that records analyst feedback', 'Scoring on top of rules', 'Analysts resolve about a third more cases in the same time', 'Book excerpt (MIT Press)'],
-  ['Amalgamated Bank (FIS)', U.fis, 'US', 'First bank to deploy the FIS AML Investigations Agent, built with support from Anthropic; it gathers data for alert triage and does not file reports itself', 'Generative AI agent', 'More than 90% less first-level review time', 'Projection, not measured'],
+  ['Amalgamated Bank (FIS)', U.fisGA, 'US', 'Design partner of the FIS AML Investigations Agent, built with support from Anthropic and commercially available to US banks since October 2026; it gathers data for alert triage and does not file reports itself', 'Generative AI agent', 'More than 90% less first-level alert review time, about 98% less second-level investigation time, more than 80% less time on report narratives', 'Projection by the bank'],
+  ['BMO', U.fisMay, 'Canada', 'In development with the same FIS financial crimes agent, announced in May 2026', 'Generative AI agent', 'No figures', 'Vendor press release'],
   ['Standard Chartered', U.sc, 'UK, global', 'Silent Eight AI for name screening alerts since 2018; recommends true or false match with a plain-English narrative', 'Alert adjudication (screening, not transactions)', 'No figures', 'Bank'],
   ['Danske Bank', U.danske, 'Denmark', 'Machine learning models on top of the fraud rules engine', 'Scoring on top of rules (fraud)', 'False positives down 20% to 30%', 'Analyst report'],
 ];
 
 // Products that already do parts of what the demo shows.
 export const vendors = [
-  ['FIS AML Investigations Agent', U.fis, 'Agent that assembles data across systems for alert triage; investigators keep review, escalation and filing decisions.', 'Built with support from Anthropic; first deployed at Amalgamated Bank in 2026'],
+  ['FIS AML Investigations Agent', U.fisGA, 'Agent built with support from Anthropic that assembles data across systems for alert triage and drafts the case; investigators keep review, escalation and filing. Announced May 2026, available to US banks since October 2026.', 'Amalgamated Bank projects more than 90% less first-level review time; BMO in development'],
+  ['Nasdaq Verafin Agentic AML Analyst', U.verafin, 'Agent that triages AML alerts the way an experienced investigator would. Announced June 2026, general availability planned for Q3 2026.', 'No figures published'],
+  ['Genpact Transaction Monitoring Analyst', U.genpact, 'Coordinated agents for routine AML alert investigations, with human oversight and an audit trail. Generally available since July 2026.', 'No figures published'],
   ['Lucinity Luci', U.luci, 'Generative AI copilot on Azure OpenAI for investigation summaries and report writing.', 'Vendor case study: one investigation from 2 h 47 min to 29 min (award release by Datos Insights)'],
   ['SymphonyAI Sensa Copilot', U.sensa, 'Investigator assistant that summarises alerts and drafts report narratives.', 'Up to 70% less time on new alerts, according to initial users (vendor)'],
   ['Oracle FCCM AI Investigator', U.oracle, 'Probabilistic recommendation on each AML case (false positive or not) and generated case narratives.', 'Release notes, 2025; no figures'],
@@ -88,6 +100,13 @@ export const sources = [
   ['FF News: NetGuardians AML solution (2022)', U.ng],
   ['IBS Intelligence: Swissquote chooses NetGuardians (2023)', U.sq],
   ['FIS: Agentic AI at Amalgamated Bank (2026)', U.fis],
+  ['FIS: Agentic AI for financial crimes with Anthropic (May 2026)', U.fisMay],
+  ['FIS: AML Investigations Agent commercially available (Oct 2026)', U.fisGA],
+  ['Nasdaq Verafin: Agentic AML Analyst (June 2026)', U.verafin],
+  ['Genpact: Transaction Monitoring Analyst (July 2026)', U.genpact],
+  ['EY: Rethinking transaction monitoring for AML, Swiss cases (March 2026)', U.ey],
+  ['Truth Technologies: L1 AML Bench results (Dec 2026)', U.bench],
+  ['FINMA Risk Monitor 2026: money laundering', U.finmaRisk],
   ['Standard Chartered: Partnership with Silent Eight (2018)', U.sc],
   ['Constellation Research: Danske Bank', U.danske],
   ['Lucinity: Luci the Copilot (2023)', U.luci],
@@ -120,15 +139,18 @@ export const milestones = [
   { year: 2025, kind: 'rule', title: 'Wolfsberg Group, Part II', text: 'Three pillars: validation, model risk against crime risk, explainability.' },
   { year: 2025, kind: 'vendor', title: 'Oracle AI Investigator', text: 'Case recommendations and generated narratives for AML cases.' },
   { year: 2026, kind: 'rule', title: 'FINMA enforcement against Julius Bär', text: 'Origin of assets not verified, negative media not reviewed, reporting duty breached.' },
-  { year: 2026, kind: 'bank', title: 'Amalgamated Bank deploys the FIS agent', text: 'Built with support from Anthropic; over 90% less first-level review time projected.' },
+  { year: 2026, kind: 'vendor', title: 'FIS and Anthropic announce an AML agent', text: 'May: BMO and Amalgamated Bank in development; available to US banks from October.' },
+  { year: 2026, kind: 'vendor', title: 'Nasdaq Verafin and Genpact launch AML agents', text: 'June and July: agents that triage and investigate transaction monitoring alerts.' },
+  { year: 2026, kind: 'bank', title: 'Amalgamated Bank projects the effect', text: 'More than 90% less first-level review time with the FIS agent (projection).' },
+  { year: 2026, kind: 'rule', title: 'FINMA Risk Monitor 2026', text: 'AI creates new laundering risks; effectiveness of transaction monitoring is a supervisory focus.' },
   { year: 2027, kind: 'rule', title: 'Revised AMLO-FINMA in force', text: 'Takes effect on 1 January 2027.' },
 ];
 
 // How strong is the published evidence? Each item counted once.
 export const evidence = [
   { label: 'Measured, bank figures', items: ['HSBC', 'Zürcher Kantonalbank'] },
-  { label: 'Measured, book or analyst report', items: ['DBS (MIT Press)', 'Danske Bank'] },
+  { label: 'Measured, book, analyst or consultancy', items: ['DBS (MIT Press)', 'Danske Bank', 'Swiss private bank (EY)'] },
   { label: 'Vendor claim', items: ['NetGuardians (85%)', 'Lucinity', 'SymphonyAI'] },
   { label: 'Projection', items: ['FIS at Amalgamated Bank'] },
-  { label: 'No figures published', items: ['PostFinance', 'Swissquote', 'Standard Chartered', 'Oracle'] },
+  { label: 'No figures published', items: ['PostFinance', 'Swissquote', 'Standard Chartered', 'BMO', 'Nasdaq Verafin', 'Genpact'] },
 ];

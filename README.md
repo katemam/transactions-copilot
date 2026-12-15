@@ -1,8 +1,8 @@
 # Transactions Copilot
 
-A report and a working demo about **transactions that go beyond what a private banking client's profile leads the bank to expect**. Two examples: CHF 1m arrives for a client who declared CHF 400k a year, or a client pays a supplier in a country they have never dealt with. The rules in code raise the case and run the checks. A language model drafts the assessment, and code checks the draft. An analyst decides.
+A working demo about **transactions that go beyond what a private banking client's profile leads the bank to expect**. Two examples: CHF 1m arrives for a client who declared CHF 400k a year, or a client pays a supplier in a country they have never dealt with. The rules in code raise the case and run the checks. A language model drafts the assessment, and code checks the draft. An analyst decides.
 
-![Executive summary](docs/screenshot.png)
+![Overview](docs/screenshot.png)
 
 **Live demo:** https://transactions-copilot.vercel.app
 
@@ -10,18 +10,20 @@ A report and a working demo about **transactions that go beyond what a private b
 
 ## In short
 
-1. **The threshold is the client's own profile.** Source of wealth, source of funds and expected activity set what is normal for each client: amounts, countries, counterparties. A bank-wide amount such as CHF 1m is a backstop, not the rule.
+1. **The threshold is the client's own profile.** Source of wealth, source of funds and expected activity set what is normal for each client: amounts, countries, counterparties. Monitoring systems already compare activity with the profile; a bank-wide amount such as CHF 1m is a backstop. The demo focuses on what happens after the alert.
 2. **An alert is a question, not an accusation.** The bank must clarify the background and purpose of an unusual transaction (AMLA Art. 6 para. 2).
    - If the client's explanation is plausible and documented, the case is closed and the profile is updated.
    - If it is not, the case goes to Compliance, and to MROS if there is a reasonable suspicion (AMLA Art. 9).
-3. **Banks keep their rules and add AI on top.** Models rank alerts (DBS, PostFinance) or prepare the investigation (FIS). The slow part is gathering context and writing the rationale, so that is where AI helps most.
+3. **Banks keep their rules and add AI on top.** Models rank alerts (DBS, PostFinance) or, since 2026, agents prepare the investigation (FIS, Nasdaq Verafin, Genpact). The slow part is gathering context and writing the rationale, so that is where AI helps most.
 4. **Controls make it usable.**
    - Every statement in the draft quotes the client file.
    - Code sets the minimum route.
    - People decide.
    - Start in shadow mode on past alerts.
 
-The app opens on an executive summary with numbered exhibits. Each exhibit has a title that states its conclusion and a line naming its source.
+The app opens on an overview with three cases to try and a clear split between what runs live and what is scripted. The research itself is in a separate note; the demo shows the approach working.
+
+**Why the drafts are scripted.** Models used in a bank must be approved, so the demo shows the control layer around the model. Connecting a model means replacing one line in `src/engine/pipeline.js` (the line that loads the draft), as long as the model returns the same fixed format.
 
 ## The trigger: a threshold per client
 
@@ -121,7 +123,7 @@ src/
     lab.js         synthetic book and rule comparison (illustration)
   data/
     demo.js        fictional clients and profiles, ledger, documents, model drafts
-    research.js    public sources, re-checked 14 Dec 2026
+    research.js    public sources, re-checked 15 Dec 2026
   ui/
     app.js         views and routing (no framework)
     charts.js      bars, timeline, flow, tooltips (no library)
