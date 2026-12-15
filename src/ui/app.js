@@ -7,7 +7,8 @@ import { fmt, fmtDate, pct, needsSecondReviewer, DEFAULTS } from '../engine/rule
 import { lifecycleActions } from '../engine/lifecycle.js';
 import { createLog, verifyChain } from '../engine/audit.js';
 import { generateBook, evaluate, dailySeries, rolling, PLANTED } from '../engine/lab.js';
-import { contours, areaChart, lollipops, illoProfile, illoPath, band } from './art.js';
+import { areaChart, lollipops, illoProfile, illoPath, band, mosaic } from './art.js';
+import { LOGOS } from '../data/logos.js';
 
 const R = {
   close: { l: 'Close with rationale', s: 'Close', done: 'Closed', t: 't-brand' },
@@ -42,6 +43,20 @@ const profileText = (cl) => `${fmt(cl.expected.maxSingleCHF)} per transfer \u00b
 const dirLabel = (c) => (c.kind === 'cumulative' ? '7-day total' : c.txns.length > 1 ? 'In and out' : c.txns[0].dir === 'in' ? 'Incoming' : 'Outgoing');
 const caseAmount = (c) => (c.kind === 'cumulative' ? c.txns.reduce((s, t) => s + t.amountCHF, 0) : Math.max(...c.txns.map((t) => t.amountCHF)));
 const ccy = (t) => (t.ccy === 'CHF' ? fmt(t.amount) : `${t.ccy} ${t.amount.toLocaleString('en-GB')} (${fmt(t.amountCHF)})`);
+
+const LOGO_KEY = { 'PostFinance': 'postfinance', 'Zürcher Kantonalbank': 'zkb', 'Swissquote': 'swissquote', 'Standard Chartered': 'sc', 'Danske Bank': 'danske', 'Amalgamated Bank (FIS)': 'amalgamated' };
+const bankLogo = (name) => {
+  if (name === 'HSBC') return `<span class="wm"><span class="wm-i" aria-hidden="true">${LOGOS.hsbcMark}</span>HSBC</span>`;
+  const k = LOGO_KEY[name];
+  return k ? `<img class="blogo${k === 'danske' ? ' wide' : ''}" src="${LOGOS[k]}" alt="${esc(name)}">` : `<span class="wm">${esc(name)}</span>`;
+};
+const bankCell = (b) => `${bankLogo(b[0])}<small class="bname">${a(b[1], b[0])} · ${esc(b[2])}</small>`;
+const C = { navy: '#003b5c', steel: '#41748d', sky: '#b9d3dc', lime: '#d4ec8e', olive: '#a9c47f', green: '#007a53', ink: '#001e2e' };
+const squares = (total, on, cols, size, gap, cOn, cOff) => { let o = ''; for (let i = 0; i < total; i++) o += `<rect x="${(i % cols) * (size + gap)}" y="${Math.floor(i / cols) * (size + gap)}" width="${size}" height="${size}" fill="${i < on ? cOn : cOff}"/>`; const rows = Math.ceil(total / cols); return `<svg width="${cols * (size + gap) - gap}" height="${rows * (size + gap) - gap}" aria-hidden="true">${o}</svg>`; };
+const dotRing = (total, on, R = 52) => { let o = ''; for (let ring = 0; ring < 3; ring++) { const r = R - ring * 10, k = Math.round(total / 3); for (let i = 0; i < k; i++) { const t = -Math.PI / 2 + (i / k) * Math.PI * 2; o += `<circle cx="${R + 6 + Math.cos(t) * r}" cy="${R + 6 + Math.sin(t) * r}" r="3.2" fill="${i / k < on / total ? C.navy : C.sky}"/>`; } } return `<svg width="${2 * R + 12}" height="${2 * R + 12}" aria-hidden="true">${o}</svg>`; };
+const outsideDot = () => `<svg width="150" height="112" aria-hidden="true"><circle cx="62" cy="56" r="52" fill="${C.navy}"/><circle cx="62" cy="56" r="34" fill="${C.steel}"/><circle cx="128" cy="22" r="14" fill="${C.lime}" stroke="${C.ink}"/><line x1="114" y1="30" x2="96" y2="40" stroke="${C.ink}" stroke-dasharray="3 3"/></svg>`;
+const numC = (k, col) => `<div class="nc"><i></i><span style="border-color:${col}">${k}</span><i></i></div>`;
+const shift = (k, col, title, text, stat, big, gfx) => `<div class="shf">${numC(k, col)}<h3>${title}</h3><p>${text}</p><div class="shf-st">${stat}</div><div class="shf-big">${big}</div><div class="shf-g">${gfx}</div></div>`;
 
 // --- Alerts ----------------------------------------------------------------
 function vAlerts() {
@@ -125,7 +140,7 @@ function vResearch() {
   ${exhibit(4, 'Against its previous rules-based system, HSBC reports 60% fewer alerts and 2 to 4 times more suspicious activity found', 'Index, previous rules-based system = 100', `${hbars({ rows: [{ label: 'Alerts, before', value: 100, color: MUTED }, { label: 'Alerts, after', value: 40, tip: 'Alerts after go-live: 60% fewer than before' }], max: 400, color: S2 })}<div style="height:14px"></div>${hbars({ rows: [{ label: 'Suspicious activity found, before', value: 100, color: MUTED }, { label: 'Suspicious activity found, after', from: 200, value: 400, display: '200 to 400', tip: 'Suspicious activity found after go-live: 2 to 4 times as much (range shown)' }], max: 400 })}`, `Source: ${a(URLS.hsbc, 'Google Cloud blog, November 2023')}; bank-reported; 12 months after go-live against the 12 months before, UK and Hong Kong`)}
   ${exhibit(5, 'Only four of twelve published examples report a measured result; the rest are vendor claims, projections or give no figures', 'Banks and products in this research, by strength of evidence', hbars({ rows: evidence.map((e, i) => ({ label: e.label, value: e.items.length, color: i < 2 ? undefined : MUTED, tip: `${e.label}: ${e.items.join(', ')}` })), max: 5 }), `Source: ${a('#research', 'sources in the table below')}; classification is my own. Hover a bar to see the names`)}
   ${exhibit(6, 'Adoption moved from screening and fraud models to agents that prepare investigations, while supervisors raised the bar', 'Milestones, 2018 to 2027', timeline(milestones, KINDS), 'Source: bank, vendor and FINMA publications listed under How it works')}
-  <section class="glass card in"><div class="ch"><b>${icon('bank', 18)}What banks have done</b><span>Swiss banks first</span></div><div class="scroll"><table class="tbl"><thead><tr><th>Bank</th><th>Where</th><th>What they did</th><th>Approach</th><th>Reported result</th><th>Source of claim</th></tr></thead><tbody>${banks.map((b) => `<tr><td data-l="Bank">${a(b[1], b[0])}</td><td data-l="Where">${esc(b[2])}</td><td data-l="What">${esc(b[3])}</td><td data-l="Approach">${esc(b[4])}</td><td data-l="Result">${esc(b[5])}</td><td data-l="Claimed by">${esc(b[6])}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="glass card in"><div class="ch"><b>${icon('bank', 18)}What banks have done</b><span>Swiss banks first</span></div><div class="scroll"><table class="tbl"><thead><tr><th>Bank</th><th>What they did</th><th>Approach</th><th>Reported result</th><th>Source of claim</th></tr></thead><tbody>${banks.map((b) => `<tr><td data-l="Bank">${bankCell(b)}</td><td data-l="What">${esc(b[3])}</td><td data-l="Approach">${esc(b[4])}</td><td data-l="Result">${esc(b[5])}</td><td data-l="Claimed by">${esc(b[6])}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="glass card in" style="margin-top:16px"><div class="ch"><b>Products that already exist</b><span>build or buy</span></div><div class="scroll"><table class="tbl"><thead><tr><th>Product</th><th>What it does</th><th>Evidence</th></tr></thead><tbody>${vendors.map((v) => `<tr><td data-l="Product">${a(v[1], v[0])}</td><td data-l="Does">${esc(v[2])}</td><td data-l="Evidence">${esc(v[3])}</td></tr>`).join('')}</tbody></table></div><div class="cb note">Vendor figures are the vendor’s own. Whichever product is chosen, the same three controls are needed: citations checked in code, a routing floor set by rules, and an evaluation on the bank’s own historical alerts.</div></section>
   <div class="cols" style="margin-top:16px">${lessons.map((l) => card(a(l.url, l.title), '', `<ul>${l.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`)).join('')}</div>
   <p class="note in" style="margin:16px 0 0;color:rgba(22,32,27,.75)">How these approaches fit transactions outside the profile: ${a('#approaches', 'Approaches')}.</p>`;
@@ -206,7 +221,7 @@ function heroFrame() {
   for (const c of queue) routes[c.route]++;
   const top = queue.filter((c) => c.reasons.includes('profile_amount')).map((c) => ({ c, r: Math.max(...c.txns.map((t) => t.amountCHF)) / c.client.expected.maxSingleCHF })).sort((x, y) => y.r - x.r).slice(0, 5);
   const tile = (ic, n, l) => `<div class="mt"><span class="mt-i">${icon(ic, 15)}</span><b>${n}</b><span>${l}</span></div>`;
-  return `<section class="hero-frame in" aria-label="Product view of the alert desk">${contours()}
+  return `<section class="hero-frame in" aria-label="Product view of the alert desk">
    <div class="mock">
     <aside class="mock-side"><div class="mock-brand">Transactions Copilot</div>
      <ul class="mock-nav"><li class="on">${icon('layers', 14)} Overview</li><li>${icon('bell', 14)} Cases</li><li>${icon('users', 14)} Client profiles</li><li>${icon('search', 14)} Research</li><li>${icon('chain', 14)} Audit log</li></ul>
@@ -240,13 +255,20 @@ function sectSplit(small, title, text, illo) {
 function vSummary() {
   const bankRows = [banks[4], banks[5], banks[0], banks[6], banks[1]];
   const step = (n, ic, t, d) => `<li><span class="num">${n}</span><div><b>${icon(ic, 16)} ${t}</b><p>${d}</p></div></li>`;
-  return hdr('Executive summary · Transactions outside the client profile · December 2026', 'Every client has their own threshold. AI can prepare the case; people decide.', 'Three questions this page answers: what should happen when a transfer goes beyond what the client’s profile leads us to expect, for example CHF 1m against a declared CHF 400k a year? What if the payment goes to a country the client never dealt with, such as Vietnam? And what have other banks done with AI here?') +
-  `<section class="glass card kt in"><h2>Key takeaways</h2><ol>
-    <li><b>The threshold is the client’s own profile.</b><span>Source of wealth, source of funds and expected activity set what is normal for each client. CHF 1m works as a bank-wide backstop, not as the rule.</span></li>
-    <li><b>A new country is the same question.</b><span>Not “is this country bad?” but “does it fit this client?”. It goes through the same clarification, and the profile is updated if it is confirmed.</span></li>
-    <li><b>An alert is a question, not an accusation.</b><span>Clarify background and purpose. Explained and documented: close and update the profile. Not plausible: Compliance, and MROS if there is a reasonable suspicion.</span></li>
-    <li><b>Banks keep their rules and add AI on top.</b><span>Models rank alerts (DBS, PostFinance) or prepare the investigation (FIS). The slow part is gathering context and writing the rationale.</span></li>
-  </ol></section>
+  const missed = queue.filter((c) => !c.reasons.includes('bank_floor')).length;
+  return `<section class="cover in"><div class="cover-art">${mosaic()}</div>
+   <div class="cover-t"><div class="kick">Research note and working demo · December 2026</div>
+   <h1>When a transfer doesn’t fit the client</h1>
+   <p>What should happen when a transfer goes beyond what the client’s profile leads us to expect, for example CHF 1m against a declared CHF 400k a year? What if the payment goes to a country the client never dealt with, such as Vietnam? And what have other banks done with AI here?</p></div></section>
+  <section class="four in"><h2 class="big-h">The <span class="hl">four</span> things to know</h2>
+   <div class="pillh">The trigger</div>
+   <div class="g2">${shift(1, C.navy, 'The threshold is the client’s own', 'The KYC profile says what is normal for each client. A transfer outside that range deserves a look. A flat amount like CHF 1m stays as a safety net.', `Of the ${queue.length} fictional cases, ${missed} would pass a single-transfer CHF 1m rule without an alert`, `${missed} of ${queue.length}`, squares(queue.length, missed, 4, 22, 6, C.green, C.sky))}
+   ${shift(2, C.navy, 'A new country asks the same question', 'Not “is this country bad?” but “does it fit this client?”. If the client confirms it, the country goes into the profile.', 'A payment to Vietnam that sits inside the amount limit but outside the country list', 'CHF 180k', outsideDot())}</div>
+   <div class="pillh l">The response</div>
+   <div class="g2">${shift(3, C.olive, 'Most alerts turn out to be fine', 'Clarify the background and purpose. Explained and documented: close and update the profile. Not plausible: Compliance, and MROS if there is a reasonable suspicion.', `Share of alerts at DBS that were false positives before it added machine learning (${a(URLS.dbs, 'MIT Press')})`, 'up to 98%', squares(100, 98, 20, 7, 2, C.navy, C.lime))}
+   ${shift(4, C.olive, 'AI earns its place in the slow part', 'Banks keep their rules and add AI on top: to rank alerts, or to prepare the investigation. Gathering context and writing the rationale is where time goes.', `Fewer alerts at HSBC after moving to an AI model, with 2 to 4 times more suspicious activity found (bank-reported, ${a(URLS.hsbc, 'Google Cloud')})`, '60%', dotRing(90, 54))}</div>
+  </section>
+  <div class="quote in">The question is never only “is this amount high?” It is “does this make sense <span class="hl">for this client</span>?”</div>
   ${band()}
   ${heroFrame()}
 
@@ -263,7 +285,7 @@ function vSummary() {
 
   ${band()}
   <h2 class="sect in"><small>3 · Other banks</small>Most banks keep the rules and add AI on top</h2>
-  ${exhibit(3, 'The clearest measured results come from HSBC and DBS; for the newest wave, AI that prepares the investigation, published figures are still vendor claims or projections', 'Selected banks; the full list, vendors and sources are under Banks', `<div class="scroll"><table class="tbl"><thead><tr><th>Bank</th><th>What they did</th><th>Reported result</th><th>Claimed by</th></tr></thead><tbody>${bankRows.map((b) => `<tr><td data-l="Bank">${a(b[1], b[0])}</td><td data-l="What">${esc(b[3])}</td><td data-l="Result">${esc(b[5])}</td><td data-l="Claimed by">${esc(b[6])}</td></tr>`).join('')}</tbody></table></div>`, `Source: public bank, vendor and law firm publications, re-checked 14 Dec 2026; ${a('#research', 'all sources')}`)}
+  ${exhibit(3, 'The clearest measured results come from HSBC and DBS; for the newest wave, AI that prepares the investigation, published figures are still vendor claims or projections', 'Selected banks; the full list, vendors and sources are under Banks', `<div class="scroll"><table class="tbl"><thead><tr><th>Bank</th><th>What they did</th><th>Reported result</th><th>Claimed by</th></tr></thead><tbody>${bankRows.map((b) => `<tr><td data-l="Bank">${bankCell(b)}</td><td data-l="What">${esc(b[3])}</td><td data-l="Result">${esc(b[5])}</td><td data-l="Claimed by">${esc(b[6])}</td></tr>`).join('')}</tbody></table></div>`, `Source: public bank, vendor and law firm publications, re-checked 14 Dec 2026; ${a('#research', 'all sources')}`)}
 
   ${card('What I would propose', 'three steps', `<ol class="recs">
     ${step(1, 'users', 'Make the profile the trigger', 'Amount, countries and counterparties from each client’s profile, a 7-day total, and CHF 1m as a backstop. Calibrated by Compliance on the bank’s own history.')}
