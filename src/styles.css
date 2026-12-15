@@ -743,3 +743,4 @@ footer{max-width:1120px;padding:0 28px 32px;color:var(--muted)}
 @media(max-width:767px){.tabbar.gdark{background:#fff!important;border-top:1px solid var(--line)!important}.tabbar.gdark a{color:var(--muted)!important}.tabbar.gdark a[aria-current=page]{color:var(--ink)!important;border-top:2px solid var(--brand)!important}}
 .il-t,.il-c,.il-w{font-family:var(--sans)!important}.il-q{font-family:var(--serif)!important;font-weight:700!important}.sect small,.sb-leg b,.recs .num,.kt li::before{font-family:var(--sans)}
 .try{margin:0;padding-left:18px}.try li{margin-bottom:12px}.try li a{display:block;color:var(--pine)}.try li span{display:block;color:var(--ink2);font-size:13.5px}
+.illo{display:block;width:100%;max-width:760px;height:auto}
