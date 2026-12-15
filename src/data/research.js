@@ -21,6 +21,12 @@ const U = {
   ubsKyc: 'https://insights.economistenterprise.com/technology-innovation/enterprise-ai-in-action/how-ubs-is-rewiring-for-the-age-of-ai',
   ubsQ3: 'https://aiweekly.co/alerts/ubs-reports-12700-employee-ai-agents-608-live-use-cases',
   ubsFincen: 'https://www.amlintelligence.com/2026/08/breaking-ubs-fined-record-125m-by-fincen-over-willful-aml-breaches/',
+  santander: 'https://www.santander.com/en/stories/santander-turns-its-ai-first-strategy-into-measurable-impact-and-extends-ai-access-to-all-185000-employees',
+  coba: 'https://www.commerzbank.de/group/newsroom/press-releases/commerzbank-reports-strong-first-quarter.html',
+  cobaQ1: 'https://investor-relations.commerzbank.com/media/document/f8905793-ff1c-4abb-9fd1-ef58ffbf8441/assets/2026_Q1_Analyst_Presentation_incl_MREL.pdf',
+  bmo: 'https://www.bankingnewsai.com/banks/bmo-group',
+  ing: 'https://vpr.hkma.gov.hk/statics/assets/doc/100155/ar_25/ar_25_eng.pdf',
+  absa: 'https://www.businesswire.com/news/home/20240705546689/en/SymphonyAI-and-Absa-Group-Recognized-as-ICA-Compliance-Awards-2024-Technology-Partner-of-the-Year-for-Predictive-and-Generative-AI-SaaS-Innovations',
   finmaAI: 'https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/',
   finmaRisk: 'https://report.finma.ch/en/risk-monitor/2026/principal-risks/money-laundering-and-terrorist-financing',
   wolf25: 'https://wolfsberg-group.org/news/the-wolfsberg-group-publishes-its-second-statement-on-effective-monitoring-for-suspicious-activity',
@@ -29,7 +35,7 @@ export const URLS = U;
 
 // [bank, url, country, what they did, approach, result, reported by]
 export const banks = [
-  ['UBS', U.ubsKyc, 'CH, global', 'In-house assistant Red and 608 AI use cases in production by October 2026; in KYC, AI filters out false-positive negative-news alerts caused by people sharing a name. No AI in transaction monitoring described in public', 'Generative AI across the bank', 'No published figures for transaction alerts', 'Bank, in earnings release and press'],
+  ['UBS', U.ubsKyc, 'CH, global', '608 AI use cases in production by October 2026; in KYC, AI filters out false negative-news alerts caused by people sharing a name. Nothing published on AI in transaction monitoring', 'Generative AI across the bank', 'No published figures for transaction alerts', 'Bank, in earnings release and press'],
   ['Swiss private bank (unnamed)', U.ey, 'CH', 'Recalibrated complex multi-transaction scenarios with historical simulation and behavioural patterns (EY, 2026)', 'Recalibration', 'Multi-transaction alerts down to about 3% of monitored transactions', 'Consultancy'],
   ['Swiss retail and commercial bank (unnamed)', U.ey, 'CH', 'Replaced uniform thresholds across very different client segments with segment-specific thresholds, using scenario simulation (EY, 2026)', 'Recalibration by segment', 'Clearer split between productive and unproductive alerts; no figures', 'Consultancy'],
   ['PostFinance', U.pf, 'CH', 'Built a machine learning application in-house that evaluates and prioritises suspicious transactions; described as a productive introduction', 'Scoring', 'Fewer false positives expected; no figures published', 'Law firm'],
@@ -37,7 +43,11 @@ export const banks = [
   ['HSBC', U.hsbc, 'UK, Hong Kong', 'Google Cloud AML AI, compared with its previous rules-based monitoring', 'Machine learning detection', '2 to 4 times more suspicious activity found, 60% fewer alerts (12 months after go-live against 12 months before)', 'Bank, on vendor blog'],
   ['DBS', U.dbs, 'Singapore', 'Kept the rules; a model scores every rule alert with an explanation, plus network analysis and one platform that records analyst feedback', 'Scoring on top of rules', 'Analysts resolve about a third more cases in the same time', 'Book excerpt (MIT Press)'],
   ['Amalgamated Bank (FIS)', U.fisGA, 'US', 'Design partner of the FIS AML Investigations Agent, built with support from Anthropic and commercially available to US banks since October 2026; it gathers data for alert triage and does not file reports itself', 'Generative AI agent', 'More than 90% less first-level alert review time, about 98% less second-level investigation time, more than 80% less time on report narratives', 'Projection by the bank'],
-  ['BMO', U.fisMay, 'Canada', 'In development with the same FIS financial crimes agent, announced in May 2026', 'Generative AI agent', 'No figures', 'Vendor press release'],
+  ['BMO', U.bmo, 'Canada', 'AI triage of AML alerts and AI search of negative media; also among the first users of the FIS agent', 'Scoring and search', 'False AML alerts down about 10%; negative-media searches from about 180 to 20 minutes', 'Bank, at investor day (March 2026)'],
+  ['Santander (Openbank)', U.santander, 'Spain', 'AI models work through the AML alerts of its digital bank Openbank', 'Models on alerts', 'About 100,000 alerts a year; investigations that took hours now take minutes', 'Bank (June 2026)'],
+  ['Commerzbank', U.cobaQ1, 'Germany', 'Hawk AI model on top of its rules to generate monitoring alerts, live in 2026; agentic AI in transaction monitoring tested as a proof of concept', 'Scoring on top of rules; agents', 'Proof of concept: processing time about 60% shorter; no figures for the live model', 'Bank, in results presentation (May 2026)'],
+  ['ING', U.ing, 'Netherlands', 'A second-level analytics model in transaction monitoring and a risk model for due diligence, live in Belgium, the Netherlands, Romania and Australia', 'Scoring', 'No figures for alerts', 'Bank, annual report 2025'],
+  ['Absa', U.absa, 'South Africa', 'Tested SymphonyAI models against its rules on two years of masked data, then decided to roll them out', 'Machine learning detection', 'Test: 77% fewer false-positive alerts, while still catching every case the rules had reported', 'Bank and vendor (2024)'],
 ];
 
 // AI agents for alert investigation launched in 2026.
@@ -71,6 +81,11 @@ export const sources = [
   ['Truth Technologies: L1 AML Bench results (Dec 2026)', U.bench],
   ['FINMA Risk Monitor 2026: money laundering', U.finmaRisk],
   ['FINMA Guidance 08/2024: governance and risk management when using AI', U.finmaAI],
+  ['Banco Santander: AI-first strategy, measurable impact (June 2026)', U.santander],
+  ['Commerzbank: Q1 2026 analyst presentation', U.cobaQ1],
+  ['BankingNewsAI: BMO AI strategy (investor day, March 2026)', U.bmo],
+  ['ING: Annual Report 2025', U.ing],
+  ['Business Wire: SymphonyAI and Absa, ICA Compliance Awards 2024', U.absa],
   ['Economist Impact: How UBS is rewiring for the age of AI (2026)', U.ubsKyc],
   ['AI Weekly: UBS reports 608 live AI use cases (Q3 2026)', U.ubsQ3],
   ['AML Intelligence: FinCEN fines UBS Financial Services USD 125m (Aug 2026)', U.ubsFincen],
